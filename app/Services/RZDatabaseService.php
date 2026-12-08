@@ -27,13 +27,24 @@ class RZDatabaseService
 
     private function createConnection(): string
     {
+        // Load database credentials from external configuration file
+        $dbConnectionFile = '/var/www/php82/db_connection_global.php';
+        if (file_exists($dbConnectionFile)) {
+            require_once $dbConnectionFile;
+        }
+
+        // Use main database credentials from external file
+        $host = defined('SS_DB_HOST') ? SS_DB_HOST : 'senda.us';
+        $username = defined('SS_DB_USER') ? SS_DB_USER : 'sendajapan1';
+        $password = defined('SS_DB_PASSWORD') ? SS_DB_PASSWORD : 'sulaiman007';
+
         config(['database.connections.karmen_db' => [
             'driver' => 'mysql',
-            'host' => 'senda.us',
+            'host' => $host,
             'port' => '3306',
-            'database' => 'karmen_24sep',
-            'username' => 'sendajapan1',
-            'password' => 'sulaiman007',
+            'database' => 'karmen_24sep', // Static database name
+            'username' => $username,
+            'password' => $password,
             'charset' => 'utf8mb4',
             'collation' => 'utf8mb4_general_ci',
             'prefix' => '',

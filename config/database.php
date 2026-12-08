@@ -2,6 +2,17 @@
 
 use Illuminate\Support\Str;
 
+// Load database credentials from external configuration file
+$dbConnectionFile = '/var/www/php82/db_connection_global.php';
+if (file_exists($dbConnectionFile)) {
+    require_once $dbConnectionFile;
+}
+
+// Set database credentials from external file or fallback to env
+$dbHost = defined('SS_DB_HOST') ? SS_DB_HOST : env('DB_HOST', '127.0.0.1');
+$dbUser = defined('SS_DB_USER') ? SS_DB_USER : env('DB_USERNAME', 'root');
+$dbPassword = defined('SS_DB_PASSWORD') ? SS_DB_PASSWORD : env('DB_PASSWORD', '');
+
 return [
 
     /*
@@ -45,11 +56,11 @@ return [
         'mysql' => [
             'driver' => 'mysql',
             'url' => env('DB_URL'),
-            'host' => env('DB_HOST', '127.0.0.1'),
+            'host' => $dbHost,
             'port' => env('DB_PORT', '3306'),
-            'database' => env('DB_DATABASE', 'laravel'),
-            'username' => env('DB_USERNAME', 'root'),
-            'password' => env('DB_PASSWORD', ''),
+            'database' => 'ethnic_laravel', // Static database name
+            'username' => $dbUser,
+            'password' => $dbPassword,
             'unix_socket' => env('DB_SOCKET', ''),
             'charset' => env('DB_CHARSET', 'utf8mb4'),
             'collation' => env('DB_COLLATION', 'utf8mb4_unicode_ci'),
